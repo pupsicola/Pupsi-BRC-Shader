@@ -191,7 +191,7 @@ public class PupsiBRCShaderGUI : ShaderGUI
             DrawBaseTexturesSection(materialEditor, properties, shaderType);
             DrawScreenColorSection(materialEditor, properties, shaderType);
             DrawDisplacementSection(materialEditor, properties, shaderType);
-            DrawVertexColorsSection(materialEditor, properties, shaderType);
+            DrawVertexColorsSection(materialEditor, properties);
             DrawDetailTextureSection(materialEditor, properties, shaderType);
             DrawNormalMapSection(materialEditor, properties, shaderType);
             DrawEmissionSection(materialEditor, properties, shaderType);
@@ -512,9 +512,11 @@ public class PupsiBRCShaderGUI : ShaderGUI
         EndFoldoutSection();
     }
 
-    private void DrawVertexColorsSection(MaterialEditor editor, MaterialProperty[] properties, ShaderType shaderType)
+    private void DrawVertexColorsSection(MaterialEditor editor, MaterialProperty[] properties)
     {
-        if (!HasProperty(properties, "_VertexColorsToggle") && !HasProperty(properties, "_VertexColorIntensity")) return;
+        if (!HasProperty(properties, "_VertexColorsToggle") &&
+            !HasProperty(properties, "_VertexColorIntensity") &&
+            !HasProperty(properties, "_VertexColorsOpacity")) return;
 
         showVertexColors = DrawFoldoutHeader("Vertex Colors", showVertexColors);
         if (!showVertexColors) return;
@@ -522,15 +524,9 @@ public class PupsiBRCShaderGUI : ShaderGUI
         EditorGUI.indentLevel++;
         EditorGUILayout.Space(5);
 
-        if (IsEnvironmentShader(shaderType))
-        {
-            DrawProperty(editor, properties, "_VertexColorIntensity", "Vertex Color Intensity");
-        }
-        else
-        {
-            DrawProperty(editor, properties, "_VertexColorsToggle", "Enable Vertex Colors");
-            DrawProperty(editor, properties, "_VertexColorsOpacity", "Vertex Colors Opacity");
-        }
+        DrawProperty(editor, properties, "_VertexColorsToggle", "Enable Vertex Colors");
+        DrawProperty(editor, properties, "_VertexColorIntensity", "Vertex Color Intensity");
+        DrawProperty(editor, properties, "_VertexColorsOpacity", "Vertex Colors Opacity");
 
         EditorGUI.indentLevel--;
         EditorGUILayout.Space(5);

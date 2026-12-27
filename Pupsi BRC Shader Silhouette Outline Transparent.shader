@@ -9,7 +9,7 @@ Shader "Pupsi/Pupsi BRC Shader (Silhouette Outline Transparent)"
 		_BaseColor("Base Color", Color) = (1,1,1,0)
 		[NoScaleOffset][BigTexture]_MainTex("Base Texture", 2D) = "white" {}
 		[Toggle]_VertexColorsToggle("Vertex Colors Toggle", Float) = 0
-		_VertexColorsOpacity("Vertex Colors Opacity", Range( 0 , 1)) = 1
+		_VertexColorIntensity("Vertex Color Intensity", Float) = 0
 		[NoScaleOffset][BigTexture]RotationMask("Base Rotation Mask", 2D) = "black" {}
 		_BaseScrollSpeed("Base Scroll Speed", Vector) = (0,0,0,0)
 		_BaseRotationCenter("Base Rotation Center", Vector) = (0,0,0,0)
@@ -213,7 +213,7 @@ Shader "Pupsi/Pupsi BRC Shader (Silhouette Outline Transparent)"
 			uniform sampler2D RotationMask;
 			uniform float2 _BaseScrollSpeed;
 			uniform float4 _BaseColor;
-			uniform float _VertexColorsOpacity;
+			uniform float _VertexColorIntensity;
 			uniform sampler2D _DetailTexture;
 			uniform float _DetailTextureBlend;
 			uniform sampler2D _ShadowTexture;
@@ -458,7 +458,8 @@ Shader "Pupsi/Pupsi BRC Shader (Silhouette Outline Transparent)"
 				float2 texCoord559 = i.ase_texcoord1.xyz.xy * float2( 1,1 ) + ( _Time.y * _BaseScrollSpeed );
 				float4 tex2DNode76 = tex2D( _MainTex, ( ( float4( rotator356, 0.0 , 0.0 ) * tex2DNode667 ) + ( float4( texCoord559, 0.0 , 0.0 ) * ( 1.0 - tex2DNode667 ) ) ).rg );
 				float4 temp_output_1343_0 = ( tex2DNode76 * _BaseColor );
-				float4 lerpResult1349 = lerp( temp_output_1343_0 , ( temp_output_1343_0 * i.ase_color ) , _VertexColorsOpacity);
+				float4 color1423 = IsGammaSpace() ? float4(1,1,1,0) : float4(1,1,1,0);
+				float4 lerpResult1425 = lerp( color1423 , i.ase_color , _VertexColorIntensity);
 				#if defined(_DETAILTEXTUREUV_UV0)
 				float2 staticSwitch1145 = UV01113;
 				#elif defined(_DETAILTEXTUREUV_UV1)
@@ -471,9 +472,9 @@ Shader "Pupsi/Pupsi BRC Shader (Silhouette Outline Transparent)"
 				float2 staticSwitch1145 = UV01113;
 				#endif
 				float4 blendOpSrc1128 = tex2D( _DetailTexture, staticSwitch1145 );
-				float4 blendOpDest1128 = (( _VertexColorsToggle )?( lerpResult1349 ):( temp_output_1343_0 ));
+				float4 blendOpDest1128 = (( _VertexColorsToggle )?( ( temp_output_1343_0 * lerpResult1425 ) ):( temp_output_1343_0 ));
 				float4 lerpBlendMode1128 = lerp(blendOpDest1128,( blendOpSrc1128 * blendOpDest1128 ),_DetailTextureBlend);
-				float4 temp_output_1280_0 = ( ( lerpResult406 + (( _ExtraLightToggle )?( ( lerpResult855 * _ExtraLightBlend ) ):( float4( 0,0,0,0 ) )) ) * (( _DetailTextureToggle )?( ( saturate( lerpBlendMode1128 )) ):( (( _VertexColorsToggle )?( lerpResult1349 ):( temp_output_1343_0 )) )) );
+				float4 temp_output_1280_0 = ( ( lerpResult406 + (( _ExtraLightToggle )?( ( lerpResult855 * _ExtraLightBlend ) ):( float4( 0,0,0,0 ) )) ) * (( _DetailTextureToggle )?( ( saturate( lerpBlendMode1128 )) ):( (( _VertexColorsToggle )?( ( temp_output_1343_0 * lerpResult1425 ) ):( temp_output_1343_0 )) )) );
 				float4 blendOpSrc822 = saturate( ( 1.0 - ( ( 1.0 - temp_output_57_0 ) * tex2D( _ShadowTexture, ( ase_screenPosNorm * float4( _ShadowTextureTiling, 0.0 , 0.0 ) ).xy ) ) ) );
 				float4 blendOpDest822 = temp_output_1280_0;
 				float4 lerpBlendMode822 = lerp(blendOpDest822,( blendOpSrc822 * blendOpDest822 ),_ShadowTextureBlend);
@@ -714,7 +715,7 @@ Shader "Pupsi/Pupsi BRC Shader (Silhouette Outline Transparent)"
 			uniform sampler2D RotationMask;
 			uniform float2 _BaseScrollSpeed;
 			uniform float4 _BaseColor;
-			uniform float _VertexColorsOpacity;
+			uniform float _VertexColorIntensity;
 			uniform sampler2D _DetailTexture;
 			uniform float _DetailTextureBlend;
 			uniform sampler2D _ShadowTexture;
@@ -953,7 +954,8 @@ Shader "Pupsi/Pupsi BRC Shader (Silhouette Outline Transparent)"
 				float2 texCoord559 = i.ase_texcoord2.xyz.xy * float2( 1,1 ) + ( _Time.y * _BaseScrollSpeed );
 				float4 tex2DNode76 = tex2D( _MainTex, ( ( float4( rotator356, 0.0 , 0.0 ) * tex2DNode667 ) + ( float4( texCoord559, 0.0 , 0.0 ) * ( 1.0 - tex2DNode667 ) ) ).rg );
 				float4 temp_output_1343_0 = ( tex2DNode76 * _BaseColor );
-				float4 lerpResult1349 = lerp( temp_output_1343_0 , ( temp_output_1343_0 * i.ase_color ) , _VertexColorsOpacity);
+				float4 color1423 = IsGammaSpace() ? float4(1,1,1,0) : float4(1,1,1,0);
+				float4 lerpResult1425 = lerp( color1423 , i.ase_color , _VertexColorIntensity);
 				#if defined(_DETAILTEXTUREUV_UV0)
 				float2 staticSwitch1145 = UV01113;
 				#elif defined(_DETAILTEXTUREUV_UV1)
@@ -966,9 +968,9 @@ Shader "Pupsi/Pupsi BRC Shader (Silhouette Outline Transparent)"
 				float2 staticSwitch1145 = UV01113;
 				#endif
 				float4 blendOpSrc1128 = tex2D( _DetailTexture, staticSwitch1145 );
-				float4 blendOpDest1128 = (( _VertexColorsToggle )?( lerpResult1349 ):( temp_output_1343_0 ));
+				float4 blendOpDest1128 = (( _VertexColorsToggle )?( ( temp_output_1343_0 * lerpResult1425 ) ):( temp_output_1343_0 ));
 				float4 lerpBlendMode1128 = lerp(blendOpDest1128,( blendOpSrc1128 * blendOpDest1128 ),_DetailTextureBlend);
-				float4 temp_output_1280_0 = ( ( lerpResult406 + (( _ExtraLightToggle )?( ( lerpResult855 * _ExtraLightBlend ) ):( float4( 0,0,0,0 ) )) ) * (( _DetailTextureToggle )?( ( saturate( lerpBlendMode1128 )) ):( (( _VertexColorsToggle )?( lerpResult1349 ):( temp_output_1343_0 )) )) );
+				float4 temp_output_1280_0 = ( ( lerpResult406 + (( _ExtraLightToggle )?( ( lerpResult855 * _ExtraLightBlend ) ):( float4( 0,0,0,0 ) )) ) * (( _DetailTextureToggle )?( ( saturate( lerpBlendMode1128 )) ):( (( _VertexColorsToggle )?( ( temp_output_1343_0 * lerpResult1425 ) ):( temp_output_1343_0 )) )) );
 				float4 blendOpSrc822 = saturate( ( 1.0 - ( ( 1.0 - temp_output_57_0 ) * tex2D( _ShadowTexture, ( ase_screenPosNorm * float4( _ShadowTextureTiling, 0.0 , 0.0 ) ).xy ) ) ) );
 				float4 blendOpDest822 = temp_output_1280_0;
 				float4 lerpBlendMode822 = lerp(blendOpDest822,( blendOpSrc822 * blendOpDest822 ),_ShadowTextureBlend);
@@ -1314,7 +1316,7 @@ Shader "Pupsi/Pupsi BRC Shader (Silhouette Outline Transparent)"
 			uniform sampler2D RotationMask;
 			uniform float2 _BaseScrollSpeed;
 			uniform float4 _BaseColor;
-			uniform float _VertexColorsOpacity;
+			uniform float _VertexColorIntensity;
 			uniform sampler2D _DetailTexture;
 			uniform float _DetailTextureBlend;
 			uniform sampler2D _ShadowTexture;
@@ -1560,7 +1562,8 @@ Shader "Pupsi/Pupsi BRC Shader (Silhouette Outline Transparent)"
 				float2 texCoord559 = i.ase_texcoord1.xyz.xy * float2( 1,1 ) + ( _Time.y * _BaseScrollSpeed );
 				float4 tex2DNode76 = tex2D( _MainTex, ( ( float4( rotator356, 0.0 , 0.0 ) * tex2DNode667 ) + ( float4( texCoord559, 0.0 , 0.0 ) * ( 1.0 - tex2DNode667 ) ) ).rg );
 				float4 temp_output_1343_0 = ( tex2DNode76 * _BaseColor );
-				float4 lerpResult1349 = lerp( temp_output_1343_0 , ( temp_output_1343_0 * i.ase_color ) , _VertexColorsOpacity);
+				float4 color1423 = IsGammaSpace() ? float4(1,1,1,0) : float4(1,1,1,0);
+				float4 lerpResult1425 = lerp( color1423 , i.ase_color , _VertexColorIntensity);
 				#if defined(_DETAILTEXTUREUV_UV0)
 				float2 staticSwitch1145 = UV01113;
 				#elif defined(_DETAILTEXTUREUV_UV1)
@@ -1573,9 +1576,9 @@ Shader "Pupsi/Pupsi BRC Shader (Silhouette Outline Transparent)"
 				float2 staticSwitch1145 = UV01113;
 				#endif
 				float4 blendOpSrc1128 = tex2D( _DetailTexture, staticSwitch1145 );
-				float4 blendOpDest1128 = (( _VertexColorsToggle )?( lerpResult1349 ):( temp_output_1343_0 ));
+				float4 blendOpDest1128 = (( _VertexColorsToggle )?( ( temp_output_1343_0 * lerpResult1425 ) ):( temp_output_1343_0 ));
 				float4 lerpBlendMode1128 = lerp(blendOpDest1128,( blendOpSrc1128 * blendOpDest1128 ),_DetailTextureBlend);
-				float4 temp_output_1280_0 = ( ( lerpResult406 + (( _ExtraLightToggle )?( ( lerpResult855 * _ExtraLightBlend ) ):( float4( 0,0,0,0 ) )) ) * (( _DetailTextureToggle )?( ( saturate( lerpBlendMode1128 )) ):( (( _VertexColorsToggle )?( lerpResult1349 ):( temp_output_1343_0 )) )) );
+				float4 temp_output_1280_0 = ( ( lerpResult406 + (( _ExtraLightToggle )?( ( lerpResult855 * _ExtraLightBlend ) ):( float4( 0,0,0,0 ) )) ) * (( _DetailTextureToggle )?( ( saturate( lerpBlendMode1128 )) ):( (( _VertexColorsToggle )?( ( temp_output_1343_0 * lerpResult1425 ) ):( temp_output_1343_0 )) )) );
 				float4 blendOpSrc822 = saturate( ( 1.0 - ( ( 1.0 - temp_output_57_0 ) * tex2D( _ShadowTexture, ( ase_screenPosNorm * float4( _ShadowTextureTiling, 0.0 , 0.0 ) ).xy ) ) ) );
 				float4 blendOpDest822 = temp_output_1280_0;
 				float4 lerpBlendMode822 = lerp(blendOpDest822,( blendOpSrc822 * blendOpDest822 ),_ShadowTextureBlend);
@@ -1771,7 +1774,7 @@ Node;AmplifyShaderEditor.ToggleSwitchNode;1074;3310.487,1183.248;Inherit;False;P
 Node;AmplifyShaderEditor.SimpleMultiplyOpNode;1065;3639.809,984.8562;Inherit;False;2;2;0;FLOAT;0;False;1;COLOR;0,0,0,0;False;1;COLOR;0
 Node;AmplifyShaderEditor.StaticSwitch;590;3840.299,-909.5723;Inherit;False;Property;_GlowToggle;Glow Toggle;100;0;Create;True;0;0;0;False;0;False;0;0;0;True;;Toggle;2;Key0;Key1;Create;True;True;All;9;1;FLOAT3;0,0,0;False;0;FLOAT3;0,0,0;False;2;FLOAT3;0,0,0;False;3;FLOAT3;0,0,0;False;4;FLOAT3;0,0,0;False;5;FLOAT3;0,0,0;False;6;FLOAT3;0,0,0;False;7;FLOAT3;0,0,0;False;8;FLOAT3;0,0,0;False;1;FLOAT3;0
 Node;AmplifyShaderEditor.RangedFloatNode;1100;1236.263,1687.058;Inherit;False;Property;_NormalMapIntensity;Normal Map Intensity;15;0;Create;True;0;0;0;False;0;False;1;1;0;0;0;1;FLOAT;0
-Node;AmplifyShaderEditor.CommentaryNode;1126;137.8489,2712.691;Inherit;False;1795.547;696.6783;;11;1127;76;1343;1342;1134;1128;1347;1348;1349;1350;1351;Base Texture;1,1,1,1;0;0
+Node;AmplifyShaderEditor.CommentaryNode;1126;137.8489,2712.691;Inherit;False;1795.547;696.6783;;8;1127;76;1343;1342;1134;1128;1350;1351;Base Texture;1,1,1,1;0;0
 Node;AmplifyShaderEditor.StaticSwitch;1121;1402.251,1309.626;Inherit;False;Property;_NormalMapUV;Normal Map UV;14;0;Create;True;0;0;0;False;0;False;0;0;0;True;;KeywordEnum;4;UV0;UV1;UV2;UV3;Create;True;True;All;9;1;FLOAT2;0,0;False;0;FLOAT2;0,0;False;2;FLOAT2;0,0;False;3;FLOAT2;0,0;False;4;FLOAT2;0,0;False;5;FLOAT2;0,0;False;6;FLOAT2;0,0;False;7;FLOAT2;0,0;False;8;FLOAT2;0,0;False;1;FLOAT2;0
 Node;AmplifyShaderEditor.TextureCoordinatesNode;1110;629.0278,1431.206;Inherit;False;0;-1;2;3;2;SAMPLER2D;;False;0;FLOAT2;1,1;False;1;FLOAT2;0,0;False;5;FLOAT2;0;FLOAT;1;FLOAT;2;FLOAT;3;FLOAT;4
 Node;AmplifyShaderEditor.TextureCoordinatesNode;1111;629.0278,1553.206;Inherit;False;1;-1;2;3;2;SAMPLER2D;;False;0;FLOAT2;1,1;False;1;FLOAT2;0,0;False;5;FLOAT2;0;FLOAT;1;FLOAT;2;FLOAT;3;FLOAT;4
@@ -1887,9 +1890,6 @@ Node;AmplifyShaderEditor.SamplerNode;76;180.778,2776.656;Inherit;True;Property;_
 Node;AmplifyShaderEditor.ColorNode;1342;472.7307,2782.787;Inherit;False;Property;_BaseColor;Base Color;1;0;Create;True;0;0;0;False;0;False;1,1,1,0;1,1,1,0;True;0;5;COLOR;0;FLOAT;1;FLOAT;2;FLOAT;3;FLOAT;4
 Node;AmplifyShaderEditor.SimpleMultiplyOpNode;1343;693.6508,2783.783;Inherit;False;2;2;0;COLOR;0,0,0,0;False;1;COLOR;0,0,0,0;False;1;COLOR;0
 Node;AmplifyShaderEditor.BlendOpsNode;1128;1475.982,3119.24;Inherit;False;Multiply;True;3;0;COLOR;0,0,0,0;False;1;COLOR;0,0,0,0;False;2;FLOAT;1;False;1;COLOR;0
-Node;AmplifyShaderEditor.VertexColorNode;1347;554.1479,2965.662;Inherit;False;0;5;COLOR;0;FLOAT;1;FLOAT;2;FLOAT;3;FLOAT;4
-Node;AmplifyShaderEditor.RangedFloatNode;1348;285.3319,3063.534;Inherit;False;Property;_VertexColorsOpacity;Vertex Colors Opacity;4;0;Create;True;0;0;0;False;0;False;1;0;0;1;0;1;FLOAT;0
-Node;AmplifyShaderEditor.LerpOp;1349;745.36,3015.963;Inherit;False;3;0;COLOR;0,0,0,0;False;1;COLOR;0,0,0,0;False;2;FLOAT;0;False;1;COLOR;0
 Node;AmplifyShaderEditor.SimpleMultiplyOpNode;1350;740.2,2917.644;Inherit;False;2;2;0;COLOR;0,0,0,0;False;1;COLOR;0,0,0,0;False;1;COLOR;0
 Node;AmplifyShaderEditor.ToggleSwitchNode;1351;979.3319,2928.534;Inherit;False;Property;_VertexColorsToggle;Vertex Colors Toggle;3;0;Create;True;0;0;0;False;0;False;0;True;2;0;COLOR;0,0,0,0;False;1;COLOR;0,0,0,0;False;1;COLOR;0
 Node;AmplifyShaderEditor.RangedFloatNode;1134;1148.769,3262.105;Inherit;False;Property;_DetailTextureBlend;Detail Texture Opacity;12;0;Create;False;0;0;0;False;0;False;1;1;0;1;0;1;FLOAT;0
@@ -2049,6 +2049,10 @@ Node;AmplifyShaderEditor.GetLocalVarNode;1419;660.5297,6649.514;Inherit;False;11
 Node;AmplifyShaderEditor.StaticSwitch;1420;1159.721,6293.144;Inherit;False;Property;_SilhouetteTextureUVSelection;Silhouette Texture UV Selection;77;0;Create;True;0;0;0;False;0;False;0;0;0;True;;KeywordEnum;3;BaseUV;ScreenPosition;VertexPosition;Create;True;True;All;9;1;FLOAT4;0,0,0,0;False;0;FLOAT4;0,0,0,0;False;2;FLOAT4;0,0,0,0;False;3;FLOAT4;0,0,0,0;False;4;FLOAT4;0,0,0,0;False;5;FLOAT4;0,0,0,0;False;6;FLOAT4;0,0,0,0;False;7;FLOAT4;0,0,0,0;False;8;FLOAT4;0,0,0,0;False;1;FLOAT4;0
 Node;AmplifyShaderEditor.StaticSwitch;1421;853.3859,6461.317;Inherit;False;Property;_SilhouetteTextureBaseUVMap;Silhouette Texture Base UV Map;78;0;Create;True;0;0;0;False;0;False;0;0;0;True;;KeywordEnum;4;UV0;UV1;UV2;UV3;Create;True;True;All;9;1;FLOAT2;0,0;False;0;FLOAT2;0,0;False;2;FLOAT2;0,0;False;3;FLOAT2;0,0;False;4;FLOAT2;0,0;False;5;FLOAT2;0,0;False;6;FLOAT2;0,0;False;7;FLOAT2;0,0;False;8;FLOAT2;0,0;False;1;FLOAT2;0
 Node;AmplifyShaderEditor.Vector2Node;1309;1439.866,6120.049;Inherit;False;Property;_SilhouetteTextureTiling;Silhouette Texture Tiling;79;0;Create;True;0;0;0;False;0;False;1,1;1,1;0;3;FLOAT2;0;FLOAT;1;FLOAT;2
+Node;AmplifyShaderEditor.VertexColorNode;1422;277.3181,3559.753;Inherit;False;0;5;COLOR;0;FLOAT;1;FLOAT;2;FLOAT;3;FLOAT;4
+Node;AmplifyShaderEditor.ColorNode;1423;277.3181,3735.753;Inherit;False;Constant;_Color0;Color 0;24;0;Create;True;0;0;0;False;0;False;1,1,1,0;0,0,0,0;True;0;5;COLOR;0;FLOAT;1;FLOAT;2;FLOAT;3;FLOAT;4
+Node;AmplifyShaderEditor.RangedFloatNode;1424;533.3181,3783.753;Inherit;False;Property;_VertexColorIntensity;Vertex Color Intensity;4;0;Create;True;0;0;0;False;0;False;0;0;0;0;0;1;FLOAT;0
+Node;AmplifyShaderEditor.LerpOp;1425;837.3181,3559.753;Inherit;False;3;0;COLOR;0,0,0,0;False;1;COLOR;0,0,0,0;False;2;FLOAT;0;False;1;COLOR;0
 WireConnection;589;0;591;0
 WireConnection;589;1;603;0
 WireConnection;589;2;590;0
@@ -2234,13 +2238,10 @@ WireConnection;1343;1;1342;0
 WireConnection;1128;0;1127;0
 WireConnection;1128;1;1351;0
 WireConnection;1128;2;1134;0
-WireConnection;1349;0;1343;0
-WireConnection;1349;1;1350;0
-WireConnection;1349;2;1348;0
 WireConnection;1350;0;1343;0
-WireConnection;1350;1;1347;0
+WireConnection;1350;1;1425;0
 WireConnection;1351;0;1343;0
-WireConnection;1351;1;1349;0
+WireConnection;1351;1;1350;0
 WireConnection;1352;0;1353;0
 WireConnection;1353;0;1356;0
 WireConnection;1353;1;1354;0
@@ -2412,5 +2413,8 @@ WireConnection;1421;1;1416;0
 WireConnection;1421;0;1417;0
 WireConnection;1421;2;1418;0
 WireConnection;1421;3;1419;0
+WireConnection;1425;0;1423;0
+WireConnection;1425;1;1422;0
+WireConnection;1425;2;1424;0
 ASEEND*/
-//CHKSM=F989D10D311B8DEEB7AFD4DB695EA8D4476B1C17
+//CHKSM=A77781031813F9ACF3ED72C8281257FE38A82159
